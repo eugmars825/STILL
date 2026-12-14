@@ -67,7 +67,7 @@ STILL switches between two hardware-inspired themes via `data-theme`:
 
 ### Prerequisites
 
-- Node.js 22+ and npm
+- Node.js 24+ and npm
 - For Android APK builds: JDK 21 and Android SDK (with `build-tools` / `apksigner`)
 
 ### Web App (PWA)
