@@ -1,0 +1,68 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: ['variant', ['&:is(.dark *)', '&:is([data-theme="nightly"] *)']],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      screens: {
+        'm3-md': '600px',
+        'm3-exp': '840px',
+        'm3-lg': '1200px',
+        'm3-xl': '1600px',
+        short: { raw: '(max-height: 479px)' },
+      },
+      colors: {
+        // Lightly Polarity — Frutiger Aero Aqua Glass
+        canvas: '#EAF6F8',
+        'surface-low': '#E3EEF2',
+        surface: '#FFFFFF',
+        recessed: '#D8EAEF',
+        'surface-highest': '#CBE2E8',
+        'keycap-pressed': '#D4E8EE',
+        'tonal-primary': '#D8EEF2',
+        'tonal-amber': '#D9F1F5',
+        'tonal-sage': '#D9EFE8',
+        hairline: '#B6D3DA',
+        ink: '#13303A',
+        'ink-muted': '#4C6B75',
+        'led-amber': '#2FA8BA',
+        'led-sage': '#0E6E7E',
+        'led-danger': '#B84A4A',
+
+        // Nightly Polarity — Smoked Dark Plastic & Dim Amber (zero white fills)
+        'night-canvas': '#0A0A0C',
+        'night-surface-low': '#141519',
+        'night-surface': '#1E2025',
+        'night-recessed': '#0E0F12',
+        'night-surface-highest': '#2A2622',
+        'night-keycap-pressed': '#161412',
+        'night-tonal-primary': '#24252B',
+        'night-tonal-amber': '#3A2812',
+        'night-tonal-sage': '#24201A',
+        'night-hairline': '#574F46',
+        'night-ink': '#CFC6B8',
+        'night-ink-muted': '#A39B8E',
+        'night-led-amber': '#E8A65A',
+        'night-led-sage': '#C8924E',
+        'night-led-danger': '#B55B4B',
+      },
+      fontFamily: {
+        display: ['"Unbounded"', 'system-ui', 'sans-serif'],
+        lcd: ['"Doto"', '"VT323"', 'ui-monospace', 'monospace'],
+        sans: ['"Quicksand"', 'system-ui', 'sans-serif'],
+        mono: ['"Doto"', '"VT323"', 'ui-monospace', 'monospace'],
+      },
+      boxShadow: {
+        keycap: '0 6px 18px rgba(14, 110, 126, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85)',
+        'keycap-pressed': 'inset 0 2px 4px rgba(14, 110, 126, 0.22)',
+        'keycap-dark': '0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 220, 180, 0.05)',
+        'keycap-dark-pressed': 'inset 0 2px 4px rgba(0, 0, 0, 0.65)',
+        recessed: 'inset 0 1px 4px rgba(14, 110, 126, 0.18)',
+        'recessed-dark': 'inset 0 1px 4px rgba(0, 0, 0, 0.80)',
+        'led-amber': '0 0 6px rgba(242, 168, 75, 0.35)',
+        'led-sage': '0 0 6px rgba(47, 168, 186, 0.35)',
+      },
+    },
+  },
+  plugins: [],
+};

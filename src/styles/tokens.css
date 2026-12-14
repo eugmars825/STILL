@@ -1,0 +1,117 @@
+/* STILL — Midnight Y2K Design Tokens
+ * Lightly: Frutiger Aero translucent aqua plastic + MP3 green-grey LCD
+ * Nightly: Smoked dark plastic + warm amber backlit alarm-clock LCD (zero white)
+ */
+
+:root {
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-lcd: "Doto", "VT323", ui-monospace, monospace;
+  --font-body: "Quicksand", system-ui, sans-serif;
+}
+
+:root,
+[data-theme="lightly"] {
+  /* page */
+  --bg-page-solid: #EAF6F8;
+  --bg-page: linear-gradient(180deg, #EAF6F8 0%, #F5F9FA 55%, #E3EEF2 100%);
+  --bg-bubbles: radial-gradient(circle at 18% 8%, rgba(120, 210, 225, 0.30) 0 70px, transparent 71px),
+                radial-gradient(circle at 92% 34%, rgba(120, 210, 225, 0.22) 0 46px, transparent 47px),
+                radial-gradient(circle at 10% 70%, rgba(170, 225, 235, 0.25) 0 34px, transparent 35px);
+
+  /* frosted plastic surfaces */
+  --surface-glass: rgba(255, 255, 255, 0.55);
+  --surface-glass-strong: rgba(255, 255, 255, 0.72);
+  --header-bg: rgba(234, 246, 248, 0.84);
+  --sheet-bg: rgba(234, 246, 248, 0.94);
+  --surface-solid: #EBF5F7;
+  --surface-solid-strong: #F5FAFB;
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-edge: rgba(14, 110, 126, 0.14);
+  --glass-blur: 18px;
+  --glass-highlight: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 45%);
+
+  /* text */
+  --text-primary: #13303A;
+  --text-secondary: #4C6B75;
+  --text-muted: #4E6B74;
+
+  /* accent: aqua */
+  --accent: #2FA8BA;
+  --accent-deep: #0E6E7E;
+  --on-accent: #FFFFFF;
+
+  /* LCD (classic MP3-player green-grey LCD) */
+  --lcd-bg: #C7D6C0;
+  --lcd-bg-shade: #B4C5AC;
+  --lcd-text: #23331F;
+  --lcd-ghost: rgba(35, 51, 31, 0.12);
+  --lcd-glow: none;
+  --lcd-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22), inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+
+  /* holographic chip (Lightly only) */
+  --holo: linear-gradient(110deg, #E6F7FF 0%, #F3E8FF 30%, #E8FFF4 60%, #FFF6E5 100%);
+
+  /* controls */
+  --tray-bg: rgba(14, 110, 126, 0.08);
+  --tray-shadow: inset 0 1px 4px rgba(14, 110, 126, 0.18);
+  --slider-track: rgba(14, 110, 126, 0.15);
+  --slider-fill: var(--accent);
+  --chip-bg: rgba(255, 255, 255, 0.60);
+  --chip-active-bg: var(--accent-deep);
+  --chip-active-text: #FFFFFF;
+  --sparkle-color: #2FA8BA;
+
+  --shadow-card: 0 10px 30px rgba(14, 110, 126, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+}
+
+[data-theme="nightly"] {
+  /* page */
+  --bg-page-solid: #0A0A0C;
+  --bg-page: linear-gradient(180deg, #0C0D10 0%, #0A0A0C 100%);
+  --bg-bubbles: none;
+
+  /* smoked plastic */
+  --surface-glass: rgba(30, 32, 37, 0.76);
+  --surface-glass-strong: rgba(36, 38, 44, 0.88);
+  --header-bg: rgba(12, 13, 16, 0.88);
+  --sheet-bg: rgba(10, 10, 12, 0.96);
+  --surface-solid: #1B1D22;
+  --surface-solid-strong: #24262C;
+  --glass-border: rgba(255, 200, 140, 0.06);
+  --glass-edge: rgba(0, 0, 0, 0.50);
+  --glass-blur: 14px;
+  --glass-highlight: linear-gradient(180deg, rgba(255, 220, 180, 0.05) 0%, rgba(255, 220, 180, 0) 40%);
+
+  /* warm greys, never white */
+  --text-primary: #CFC6B8;
+  --text-secondary: #A39B8E;
+  --text-muted: #999184;
+
+  /* accent: amber */
+  --accent: #D98A33;
+  --accent-deep: #A8661F;
+  --on-accent: #1A1206;
+
+  /* amber backlit LCD */
+  --lcd-bg: #140E06;
+  --lcd-bg-shade: #0F0A04;
+  --lcd-text: #F2A84B;
+  --lcd-ghost: rgba(242, 168, 75, 0.08);
+  --lcd-glow: 0 0 6px rgba(242, 168, 75, 0.35);
+  --lcd-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.70), inset 0 0 0 1px rgba(242, 168, 75, 0.08);
+
+  /* holographic is Lightly-only */
+  --holo: none;
+
+  /* controls */
+  --tray-bg: rgba(0, 0, 0, 0.45);
+  --tray-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.80);
+  --slider-track: rgba(242, 168, 75, 0.18);
+  --slider-fill: #B87A35;
+  --chip-bg: rgba(207, 198, 184, 0.05);
+  --chip-active-bg: #6E4A1E;
+  --chip-active-text: #F2C48A;
+  --sparkle-color: #6E4A1E;
+
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 220, 180, 0.04);
+}

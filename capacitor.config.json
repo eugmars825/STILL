@@ -1,0 +1,21 @@
+{
+  "appId": "app.still.sleep",
+  "appName": "STILL",
+  "webDir": "dist",
+  "backgroundColor": "#0A0A0C",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#0A0A0C",
+    "allowMixedContent": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

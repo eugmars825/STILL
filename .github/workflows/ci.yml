@@ -1,0 +1,190 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  web-pwa:
+    name: Web PWA (Typecheck, Build & Hygiene)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Build Web PWA bundle
+        env:
+          VITE_BASE_PATH: /
+        run: npm run build
+
+      - name: Verify repo hygiene, PWA outputs, and JS chunk sizes
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Fail if any local signing artifacts exist in the repository
+          if [ -e "android/still-release.keystore" ] || [ -e "android/keystore.properties" ]; then
+            echo "::error::Signing artifacts (android/still-release.keystore or android/keystore.properties) must never be committed."
+            exit 1
+          fi
+
+          # Fail if any APK is bundled inside web build or Capacitor Android web assets
+          if find dist -type f -iname '*.apk' | grep -q .; then
+            echo "::error::Found .apk artifact inside dist/."
+            find dist -type f -iname '*.apk'
+            exit 1
+          fi
+
+          if [ -d "android/app/src/main/assets/public" ] && find android/app/src/main/assets/public -type f -iname '*.apk' | grep -q .; then
+            echo "::error::Found .apk artifact inside android/app/src/main/assets/public/."
+            find android/app/src/main/assets/public -type f -iname '*.apk'
+            exit 1
+          fi
+
+          # Verify PWA manifest and service worker outputs
+          test -s dist/manifest.webmanifest
+          test -s dist/sw.js
+          node -e "JSON.parse(require('node:fs').readFileSync('dist/manifest.webmanifest', 'utf8'));"
+
+          # Verify JS chunk sizes stay within budget (500 KiB = 512000 bytes per chunk)
+          node -e "
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const assetsDir = path.join('dist', 'assets');
+            const files = fs.readdirSync(assetsDir).filter((f) => f.endsWith('.js'));
+            if (files.length === 0) {
+              throw new Error('No JS chunks found in dist/assets');
+            }
+            const maxBytes = 512000;
+            let oversized = [];
+            for (const file of files) {
+              const size = fs.statSync(path.join(assetsDir, file)).size;
+              console.log(file + ': ' + (size / 1024).toFixed(2) + ' KiB');
+              if (size > maxBytes) {
+                oversized.push(file + ' (' + size + ' bytes)');
+              }
+            }
+            if (oversized.length > 0) {
+              throw new Error('Oversized JS chunks (> 500 KiB): ' + oversized.join(', '));
+            }
+          "
+
+  android-apk:
+    name: Android APK (Capacitor 9 Release)
+    needs: web-pwa
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web assets for Capacitor root base
+        env:
+          VITE_BASE_PATH: /
+        run: npm run build
+
+      - name: Sync Capacitor Android project
+        run: npx cap sync android
+
+      - name: Verify Android web asset hygiene
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -e "android/still-release.keystore" ] || [ -e "android/keystore.properties" ]; then
+            echo "::error::Signing artifacts must not be tracked in repository."
+            exit 1
+          fi
+          if find dist android/app/src/main/assets/public -type f -iname '*.apk' | grep -q .; then
+            echo "::error::Found .apk inside dist/ or android/app/src/main/assets/public/."
+            exit 1
+          fi
+
+      - name: Configure optional release signing
+        shell: bash
+        env:
+          STILL_STORE_KEYSTORE_BASE64: ${{ secrets.STILL_STORE_KEYSTORE_BASE64 }}
+          STILL_STORE_PASSWORD: ${{ secrets.STILL_STORE_PASSWORD }}
+          STILL_KEY_ALIAS: ${{ secrets.STILL_KEY_ALIAS }}
+          STILL_KEY_PASSWORD: ${{ secrets.STILL_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "${STILL_STORE_KEYSTORE_BASE64}" ] && [ -n "${STILL_STORE_PASSWORD}" ] && [ -n "${STILL_KEY_ALIAS}" ] && [ -n "${STILL_KEY_PASSWORD}" ]; then
+            keystore_path="${RUNNER_TEMP}/still-release.keystore"
+            printf '%s' "${STILL_STORE_KEYSTORE_BASE64}" | base64 --decode > "${keystore_path}"
+            test -s "${keystore_path}"
+            echo "STILL_STORE_FILE=${keystore_path}" >> "${GITHUB_ENV}"
+            echo "Configured release keystore in runner temp directory."
+          else
+            echo "Release signing secrets not configured; build.gradle will fall back to debug signing."
+          fi
+
+      - name: Assemble release APK
+        working-directory: android
+        env:
+          STILL_STORE_PASSWORD: ${{ secrets.STILL_STORE_PASSWORD }}
+          STILL_KEY_ALIAS: ${{ secrets.STILL_KEY_ALIAS }}
+          STILL_KEY_PASSWORD: ${{ secrets.STILL_KEY_PASSWORD }}
+        run: |
+          rm -rf app/build
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Verify APK output
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk_path="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "${apk_path}"
+          ls -lh "${apk_path}"
+
+      - name: Cleanup temporary keystore
+        if: always()
+        shell: bash
+        run: rm -f "${RUNNER_TEMP}/still-release.keystore"
+
+      - name: Upload APK artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: still-android-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          retention-days: 14

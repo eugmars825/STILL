@@ -1,0 +1,7 @@
+/* Material 3 Window Size Class Breakpoints */
+:root {
+  --bp-medium: 600px;
+  --bp-expanded: 840px;
+  --bp-large: 1200px;
+  --bp-xlarge: 1600px;
+}
