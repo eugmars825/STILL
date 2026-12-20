@@ -113,3 +113,11 @@ In GitHub Actions (`.github/workflows/ci.yml`), store `STILL_STORE_KEYSTORE_BASE
 
 - **CI (`.github/workflows/ci.yml`)**: Runs `npm run typecheck`, Web PWA build (`dist/`), repo hygiene assertions (no committed keystores, no `.apk` inside `dist/` or Android assets, JS chunk `<= 500 KiB`), and Capacitor 9 release APK assembly.
 - **GitHub Pages (`.github/workflows/deploy-pages.yml`)**: Builds the subpath Web PWA bundle (`VITE_BASE_PATH=/<repo>/`), generates `dist/404.html`, and deploys to GitHub Pages (`https://eugmars825.github.io/STILL/`).
+
+## License
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
+Licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE): MIT-style terms for everyone except Anthropic, PBC and its affiliates, crawlers, and training/evaluation pipelines. MITNC-1.0 is source-available, not OSI Open Source.
+
+Third-party dependencies, data sources, and assets remain under their own terms; this license covers the original work in this repository.
