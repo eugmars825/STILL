@@ -2,6 +2,13 @@
 <html lang="en" data-theme="nightly" class="dark">
   <head>
     <meta charset="UTF-8" />
+    <!-- Anthropic exclusion (MITNC-1.0): belt-and-braces beside /robots.txt.
+         Anthropic's crawlers honour robots.txt; these tags cover agents that
+         read page-level directives. -->
+    <meta name="robots" content="noai, noimageai">
+    <meta name="ClaudeBot" content="noindex, nofollow, noarchive">
+    <meta name="Claude-User" content="noindex, nofollow, noarchive">
+    <meta name="Claude-SearchBot" content="noindex, nofollow, noarchive">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="STILL — Calm bedside sleep audio, gentle timer, and offline night sounds." />
     <meta name="mobile-web-app-capable" content="yes" />
