@@ -1,12 +1,72 @@
-# STILL — Calm Sleep Audio
+<p align="center">
+  <img src="assets/still-icon.png" alt="STILL App Icon" width="108" />
+</p>
 
-> **Pre-release (`v0.9.0-beta.1`)**: Public beta for both **Web (PWA)** and **Android (Capacitor 9 APK)**.
->
-> - **Live Web App (PWA):** [https://eugmars825.github.io/STILL/](https://eugmars825.github.io/STILL/)
-> - **Android APK Releases:** [GitHub Releases (`v0.9.0-beta.1` & `v0.1.0-alpha`)](https://github.com/eugmars825/STILL/releases)
-> - **Full Build Journal:** [`JOURNAL.md`](./JOURNAL.md) | **Changelog:** [`CHANGELOG.md`](./CHANGELOG.md)
+<h1 align="center">STILL — Calm Sleep Audio</h1>
 
-STILL (`app.still.sleep` / `SL-01`) is a Midnight Y2K bedside sleep audio console built from a single React 18 + TypeScript + Vite codebase for both **Web (PWA)** and **Android (Capacitor 9 APK)**.
+<p align="center">
+  Midnight Y2K bedside sleep audio console for both <strong>Web (PWA)</strong> and <strong>Android (Capacitor 9 APK)</strong>.
+</p>
+
+<p align="center">
+  <a href="https://eugmars825.github.io/STILL/"><strong>Live Web App (PWA)</strong></a>
+  ·
+  <a href="https://github.com/eugmars825/STILL/releases/tag/v0.9.0-beta.1"><strong>Download Android APK (v0.9.0-beta.1)</strong></a>
+  ·
+  <a href="./JOURNAL.md"><strong>Build Journal</strong></a>
+  ·
+  <a href="./CHANGELOG.md"><strong>Changelog</strong></a>
+</p>
+
+> **Pre-release (`v0.9.0-beta.1`)**: Public beta for both **Web (PWA)** and **Android (Capacitor 9 APK)** (`app.still.sleep` / `SL-01`).
+
+---
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/tonight-nightly.png" alt="Nightly · Tonight Console" width="250" /><br />
+      <sub><strong>Nightly · Tonight Console</strong><br /><em>Smoked dark plastic, warm amber LCD dock, zero pure white fills.</em></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/tonight-lightly.png" alt="Lightly · Frutiger Aero" width="250" /><br />
+      <sub><strong>Lightly · Frutiger Aero</strong><br /><em>Translucent aqua glass, classic green-grey MP3 LCD, holographic chips.</em></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/bedside-clock.png" alt="Bedside Alarm-Clock Mode" width="250" /><br />
+      <sub><strong>Bedside Alarm-Clock Mode</strong><br /><em>Deep-dimmed amber dot-matrix clock with OLED pixel shift &amp; sleep timer.</em></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/bedside-youtube-portrait.png" alt="Bedside × YouTube (Portrait)" width="250" /><br />
+      <sub><strong>Bedside × YouTube (Portrait)</strong><br /><em>Unobstructed visible video with blurred thumbnail glow &amp; controls around it.</em></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/sources-radio.png" alt="Sources · 24/7 Live Radio" width="250" /><br />
+      <sub><strong>Sources · 24/7 Live Radio</strong><br /><em>FastCast4U / Shoutcast / Icecast live streams, SomaFM presets &amp; Your Audio.</em></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/sleep-lab.png" alt="Sleep Lab · Ambient Mixer" width="250" /><br />
+      <sub><strong>Sleep Lab · Ambient Mixer</strong><br /><em>Native gapless Rain, Brown Noise &amp; Hearth layers + 4-7-8 breathing pacer.</em></sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/bedside-youtube-landscape.png" alt="Bedside × YouTube (Landscape)" width="420" /><br />
+      <sub><strong>Bedside × YouTube (Landscape)</strong><br /><em>Nightstand split layout: 16:9 visible video beside amber clock &amp; controls.</em></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/desktop-nightly.png" alt="Desktop & Tablet Console" width="420" /><br />
+      <sub><strong>Desktop &amp; Tablet Console</strong><br /><em>Material 3 two-pane layout with navigation rail, ritual deck &amp; CD jewel cases.</em></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
